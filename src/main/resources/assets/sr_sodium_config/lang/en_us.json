@@ -1,0 +1,9 @@
+{
+  "sr_sodium_config.scaling": "Upscaling",
+  "sr_sodium_config.algorithm": "Algorithm",
+  "sr_sodium_config.algorithm.tip": "Select an algorithm supported by this system. Algorithms requiring extra files appear once those files are installed.",
+  "sr_sodium_config.auto": "Automatic",
+  "sr_sodium_config.restart": "Requires a game restart.",
+  "sr_sodium_config.quality": "Quality Preset",
+  "sr_sodium_config.quality.tip": "Select a supported quality preset for the current algorithm."
+}

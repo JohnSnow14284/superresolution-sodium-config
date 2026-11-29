@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "package": "dev.srsodium.mixin",
+  "compatibilityLevel": "JAVA_21",
+  "client": ["SodiumConfigBuilderMixin", "ConfigScreenBuilderMixin"],
+  "injectors": { "defaultRequire": 1 }
+}

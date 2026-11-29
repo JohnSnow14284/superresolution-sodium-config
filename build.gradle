@@ -1,0 +1,61 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.141'
+}
+
+version = '1.0.0+mc1.21.1-neoforge'
+group = 'dev.srsodium'
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    version = '21.1.219'
+    runs {
+        client {
+            client()
+            if (providers.gradleProperty('smokeJar').isPresent()) loadedMods.set([])
+            gameDirectory = layout.projectDirectory.dir('run')
+        }
+    }
+    if (!providers.gradleProperty("smokeJar").isPresent()) {
+        mods {
+            sr_sodium_config { sourceSet sourceSets.main }
+        }
+    }
+}
+
+repositories {
+    mavenCentral()
+    maven { url = 'https://api.modrinth.com/maven'; content { includeGroup 'maven.modrinth' } }
+}
+
+configurations {
+    sodiumDistribution { transitive = false }
+}
+
+var sodiumMod = tasks.register('extractSodiumMod', Copy) {
+    from { zipTree(configurations.sodiumDistribution.singleFile) }
+    include 'META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar'
+    eachFile { path = name }
+    includeEmptyDirs = false
+    into layout.buildDirectory.dir('sodium-api')
+}
+
+dependencies {
+    sodiumDistribution 'maven.modrinth:sodium:uMOpc5uV'
+    compileOnly files(layout.buildDirectory.file('sodium-api/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar')).builtBy(sodiumMod)
+    compileOnly 'maven.modrinth:superresolution:5duqM9dF'
+}
+
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+
+tasks.named('jar') { manifest.attributes('Implementation-Version': project.version) }
+
+
+
+if (providers.gradleProperty('smokeJar').isPresent()) {
+    tasks.named('runClient', JavaExec) {
+        classpath = classpath.minus(sourceSets.main.output)
+        environment 'MOD_CLASSES', ''
+    }
+}
+
+

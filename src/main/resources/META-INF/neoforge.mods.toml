@@ -1,0 +1,37 @@
+modLoader = "javafml"
+loaderVersion = "[4,)"
+license = "GPL-3.0-or-later"
+
+[[mods]]
+modId = "sr_sodium_config"
+version = "${file.jarVersion}"
+displayName = "Super Resolution Sodium Config"
+description = "Edits Super Resolution settings inside Sodium's video settings."
+
+[[mixins]]
+config = "sr_sodium_config.mixins.json"
+
+[[dependencies.sr_sodium_config]]
+modId = "minecraft"
+type = "required"
+versionRange = "[1.21.1]"
+side = "BOTH"
+
+[[dependencies.sr_sodium_config]]
+modId = "neoforge"
+type = "required"
+versionRange = "[21.1.219,21.2)"
+side = "BOTH"
+
+[[dependencies.sr_sodium_config]]
+modId = "sodium"
+type = "required"
+versionRange = "[0.8.13+mc1.21.1]"
+side = "CLIENT"
+
+[[dependencies.sr_sodium_config]]
+modId = "super_resolution"
+type = "required"
+versionRange = "[0.9.2-alpha.2+opengl]"
+side = "CLIENT"
+

@@ -1,0 +1,9 @@
+{
+  "sr_sodium_config.scaling": "超分辨率",
+  "sr_sodium_config.algorithm": "超分辨率算法",
+  "sr_sodium_config.algorithm.tip": "选择当前系统支持的算法。需要额外文件的算法会在文件安装后出现在列表中。",
+  "sr_sodium_config.auto": "自动",
+  "sr_sodium_config.restart": "重启游戏后生效。",
+  "sr_sodium_config.quality": "画质预设",
+  "sr_sodium_config.quality.tip": "选择当前超分辨率算法支持的画质预设。"
+}
