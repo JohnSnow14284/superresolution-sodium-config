@@ -26,7 +26,7 @@ side = "BOTH"
 [[dependencies.sr_sodium_config]]
 modId = "sodium"
 type = "required"
-versionRange = "[0.8.13+mc1.21.1]"
+versionRange = "[0.8.13,0.9)"
 side = "CLIENT"
 
 [[dependencies.sr_sodium_config]]

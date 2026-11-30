@@ -4,12 +4,12 @@
 
 ## 安装
 
-使用 Java 21 和 NeoForge 21.1.219 或更新的 21.1.x。把本模组 JAR 与下列两个前置的 **NeoForge** JAR 放到同一客户端实例的 `mods` 目录。
+使用 Java 21 和 NeoForge 21.1.219 或更新的 21.1.x（若使用 Sodium `0.8.14-beta.3+mc1.21.1`，需 NeoForge `21.1.262` 或更新版本，如 `21.1.268`）。把本模组 JAR 与下列两个前置的 **NeoForge** JAR 放到同一客户端实例的 `mods` 目录。
 
 - Super Resolution `0.9.2-alpha.2+opengl`。[发行文件](https://modrinth.com/mod/superresolution/version/5duqM9dF) · [GitHub 源码](https://github.com/IReallyWantToSleep/superresolution/tree/7f1e3ad996c33cdb308de7d1a285bd64decd726c)
-- Sodium `0.8.13+mc1.21.1`。[发行文件](https://modrinth.com/mod/sodium/version/uMOpc5uV) · [GitHub 源码](https://github.com/CaffeineMC/sodium/tree/mc1.21.1-0.8.13)
+- Sodium `0.8.14-beta.3+mc1.21.1`（兼容 `0.8.13` ~ `0.8.x`，即 `[0.8.13,0.9)`）。[发行文件](https://modrinth.com/mod/sodium/version/sDssEy9Z) · [GitHub 源码](https://github.com/CaffeineMC/sodium)
 
-本版本锁定上述两个前置版本。移除本模组 JAR 即可恢复上游设置入口。此前保存的 Super Resolution 首选项继续保存在 `config/super_resolution/config.toml`。
+本版本锁定 Super Resolution `0.9.2-alpha.2+opengl`，并支持 Sodium `[0.8.13,0.9)`。移除本模组 JAR 即可恢复上游设置入口。此前保存的 Super Resolution 首选项继续保存在 `config/super_resolution/config.toml`。
 
 ## 设置与验证
 

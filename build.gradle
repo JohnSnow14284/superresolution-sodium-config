@@ -2,12 +2,12 @@ plugins {
     id 'net.neoforged.moddev' version '2.0.141'
 }
 
-version = '1.0.0+mc1.21.1-neoforge'
+version = '1.0.1+mc1.21.1-neoforge'
 group = 'dev.srsodium'
 java.toolchain.languageVersion = JavaLanguageVersion.of(21)
 
 neoForge {
-    version = '21.1.219'
+    version = '21.1.268'
     runs {
         client {
             client()
@@ -33,15 +33,15 @@ configurations {
 
 var sodiumMod = tasks.register('extractSodiumMod', Copy) {
     from { zipTree(configurations.sodiumDistribution.singleFile) }
-    include 'META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar'
+    include 'META-INF/jarjar/net.caffeinemc.sodium-neoforge-0.8.14-beta.3+mc1.21.1-mod.jar'
     eachFile { path = name }
     includeEmptyDirs = false
     into layout.buildDirectory.dir('sodium-api')
 }
 
 dependencies {
-    sodiumDistribution 'maven.modrinth:sodium:uMOpc5uV'
-    compileOnly files(layout.buildDirectory.file('sodium-api/net.caffeinemc.sodium-neoforge-0.8.13+mc1.21.1-mod.jar')).builtBy(sodiumMod)
+    sodiumDistribution 'maven.modrinth:sodium:sDssEy9Z'
+    compileOnly files(layout.buildDirectory.file('sodium-api/net.caffeinemc.sodium-neoforge-0.8.14-beta.3+mc1.21.1-mod.jar')).builtBy(sodiumMod)
     compileOnly 'maven.modrinth:superresolution:5duqM9dF'
 }
 
